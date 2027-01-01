@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patas &amp; Espuma — Banho e Tosa</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f1ede6;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --primary: #1f6f5c;
+      --primary-hover: #175647;
+      --border: #e2ddd3;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e3f1ed;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0.75rem 0;
+    }
+
+    .hero-card,
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .hero-card ol {
+      margin: 0.75rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(31, 111, 92, 0.08);
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .booking-form {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .booking-form.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .full-width {
+      margin-top: 1rem;
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #cbd5cf;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.75rem 1.35rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .status-box {
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .status-box.success {
+      background: #e3f1ed;
+      color: #14493c;
+      border: 1px solid #9fd0c2;
+    }
+
+    .status-box.error {
+      background: #fdeceb;
+      color: #842029;
+      border: 1px solid #f5c2c7;
+    }
+
+    .fila-box {
+      margin-top: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .fila-lista {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .fila-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+      font-size: 0.92rem;
+    }
+
+    .status-pendente {
+      display: inline-block;
+      margin-left: 0.5rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #fff3cd;
+      color: #664d03;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="logo">Patas &amp; Espuma</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços e Preços</a>
+        <a href="#agendamento">Solicitar Agendamento</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Atendimento com carinho e segurança</span>
+          <h1>Banho e tosa sob medida para o seu cão</h1>
+          <p>
+            Escolha o serviço ideal, envie sua solicitação de horário e nossa equipe confirma
+            a vaga diretamente com você.
+          </p>
+          <a href="#agendamento" class="btn btn-primary">Solicitar horário</a>
+        </div>
+        <div class="hero-card">
+          <h2>Como funciona a confirmação</h2>
+          <ol>
+            <li>Preencha o formulário com sua preferência.</li>
+            <li>Recebemos o pedido e verificamos a agenda.</li>
+            <li>Entramos em contato para confirmar o horário exato.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2>Serviços e Preços</h2>
+        <p class="section-subtitle">
+          Valores base por porte. Cães de pelagem muito embaraçada ou com necessidade especial podem ter ajuste após avaliação.
+        </p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Banho Relaxante</h3>
+            <p>Shampoo neutro, secagem com temperatura controlada, escovação e perfume pet.</p>
+            <ul class="price-list">
+              <li><span>Pequeno (até 10 kg)</span><strong>R$ 55</strong></li>
+              <li><span>Médio (11 a 25 kg)</span><strong>R$ 75</strong></li>
+              <li><span>Grande (acima de 25 kg)</span><strong>R$ 100</strong></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Tosa Higiênica</h3>
+            <p>Aparação nas patas, região íntima e barriga, mantendo o comprimento do corpo.</p>
+            <ul class="price-list">
+              <li><span>Pequeno (até 10 kg)</span><strong>R$ 45</strong></li>
+              <li><span>Médio (11 a 25 kg)</span><strong>R$ 60</strong></li>
+              <li><span>Grande (acima de 25 kg)</span><strong>R$ 80</strong></li>
+            </ul>
+          </article>
+
+          <article class="card featured">
+            <h3>Banho + Tosa Completa</h3>
+            <p>Banho completo, tosa na tesoura ou máquina conforme o padrão da raça, unhas e ouvidos.</p>
+            <ul class="price-list">
+              <li><span>Pequeno (até 10 kg)</span><strong>R$ 95</strong></li>
+              <li><span>Médio (11 a 25 kg)</span><strong>R$ 125</strong></li>
+              <li><span>Grande (acima de 25 kg)</span><strong>R$ 165</strong></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendamento" class="section section-alt">
+      <div class="container">
+        <h2>Solicitação de Agendamento</h2>
+        <p class="section-subtitle">
+          Selecione o modelo de solicitação que melhor se adapta ao seu pedido. O horário fica sujeito à nossa confirmação.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Tipos de formulário de agendamento">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="form-porte">
+            Por Porte e Data
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="form-tosador">
+            Por Tosador e Data
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="form-raca">
+            Por Raça e Retirada
+          </button>
+        </div>
+
+        <div id="status-mensagem" class="status-box" aria-live="polite" hidden></div>
+
+        <!-- Formulário 1: Tipo de serviço, porte do cão e data preferencial -->
+        <form id="form-porte" class="booking-form active" data-modalidade="Por Porte e Data">
+          <div class="form-grid">
+            <label>
+              Seu nome
+              <input type="text" name="nome_tutor" required placeholder="Ex.: Mariana Souza" />
+            </label>
+            <label>
+              Telefone / WhatsApp
+              <input type="tel" name="telefone" required placeholder="(31) 99999-9999" />
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" required placeholder="mariana@exemplo.com" />
+            </label>
+            <label>
+              Nome do cão
+              <input type="text" name="nome_cao" required placeholder="Ex.: Thor" />
+            </label>
+            <label>
+              Tipo de serviço
+              <select name="tipo_servico" required>
+                <option value="">Selecione...</option>
+                <option value="Banho Relaxante">Banho Relaxante</option>
+                <option value="Tosa Higiênica">Tosa Higiênica</option>
+                <option value="Banho + Tosa Completa">Banho + Tosa Completa</option>
+              </select>
+            </label>
+            <label>
+              Porte do cão
+              <select name="porte_cao" required>
+                <option value="">Selecione...</option>
+                <option value="Pequeno (até 10 kg)">Pequeno (até 10 kg)</option>
+                <option value="Médio (11 a 25 kg)">Médio (11 a 25 kg)</option>
+                <option value="Grande (acima de 25 kg)">Grande (acima de 25 kg)</option>
+              </select>
+            </label>
+            <label>
+              Data preferencial
+              <input type="date" name="data_preferencial" required />
+            </label>
+          </div>
+          <label class="full-width">
+            Observações (opcional)
+            <textarea name="observacoes" rows="3" placeholder="Ex.: Cão tímido com secador ou alergia a algum produto."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Enviar solicitação de agendamento</button>
+        </form>
+
+        <!-- Formulário 2: Tipo de serviço, tosador preferencial e data preferencial -->
+        <form id="form-tosador" class="booking-form" data-modalidade="Por Tosador e Data">
+          <div class="form-grid">
+            <label>
+              Seu nome
+              <input type="text" name="nome_tutor" required placeholder="Ex.: Rafael Lima" />
+            </label>
+            <label>
+              Telefone / WhatsApp
+              <input type="tel" name="telefone" required placeholder="(31) 99999-9999" />
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" required placeholder="rafael@exemplo.com" />
+            </label>
+            <label>
+              Nome do cão
+              <input type="text" name="nome_cao" required placeholder="Ex.: Pipoca" />
+            </label>
+            <label>
+              Tipo de serviço
+              <select name="tipo_servico" required>
+                <option value="">Selecione...</option>
+                <option value="Banho Relaxante">Banho Relaxante</option>
+                <option value="Tosa Higiênica">Tosa Higiênica</option>
+                <option value="Banho + Tosa Completa">Banho + Tosa Completa</option>
+              </select>
+            </label>
+            <label>
+              Tosador preferencial
+              <select name="tosador_preferencial" required>
+                <option value="">Selecione...</option>
+                <option value="Camila Rocha (Tosa na tesoura)">Camila Rocha (Tosa na tesoura)</option>
+                <option value="Lucas Almeida (Porte grande)">Lucas Almeida (Porte grande)</option>
+                <option value="Sem preferência (Primeiro disponível)">Sem preferência (Primeiro disponível)</option>
+              </select>
+            </label>
+            <label>
+              Data preferencial
+              <input type="date" name="data_preferencial" required />
+            </label>
+          </div>
+          <label class="full-width">
+            Observações (opcional)
+            <textarea name="observacoes" rows="3" placeholder="Detalhes sobre o corte ou preferência de horário do dia."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Enviar solicitação de agendamento</button>
+        </form>
+
+        <!-- Formulário 3: Tipo de serviço, raça do cão e horário de entrega ou retirada -->
+        <form id="form-raca" class="booking-form" data-modalidade="Por Raça e Entrega/Retirada">
+          <div class="form-grid">
+            <label>
+              Seu nome
+              <input type="text" name="nome_tutor" required placeholder="Ex.: Beatriz Costa" />
+            </label>
+            <label>
+              Telefone / WhatsApp
+              <input type="tel" name="telefone" required placeholder="(31) 99999-9999" />
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" required placeholder="beatriz@exemplo.com" />
+            </label>
+            <label>
+              Tipo de serviço
+              <select name="tipo_servico" required>
+                <option value="">Selecione...</option>
+                <option value="Banho Relaxante">Banho Relaxante</option>
+                <option value="Tosa Higiênica">Tosa Higiênica</option>
+                <option value="Banho + Tosa Completa">Banho + Tosa Completa</option>
+              </select>
+            </label>
+            <label>
+              Raça do cão
+              <input type="text" name="raca_cao" required placeholder="Ex.: Shih Tzu, Golden Retriever, SRD" />
+            </label>
+            <label>
+              Tipo de movimentação
+              <select name="tipo_logistica" required>
+                <option value="">Selecione...</option>
+                <option value="Entrega (deixar o cão)">Entrega (deixar o cão)</option>
+                <option value="Retirada (buscar o cão)">Retirada (buscar o cão)</option>
+              </select>
+            </label>
+            <label>
+              Horário preferencial de entrega ou retirada
+              <input type="time" name="horario_logistica" required />
+            </label>
+          </div>
+          <label class="full-width">
+            Observações (opcional)
+            <textarea name="observacoes" rows="3" placeholder="Informe endereço de levas/traz ou instruções especiais."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Enviar solicitação de agendamento</button>
+        </form>
+
+        <div class="fila-box">
+          <h3>Solicitações enviadas neste navegador (aguardando confirmação)</h3>
+          <p class="section-subtitle">
+            Registro local para demonstração. Em produção, os dados são enviados ao servidor/equipe para confirmação manual.
+          </p>
+          <ul id="lista-solicitacoes" class="fila-lista"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container contact-grid">
+        <div>
+          <h2>Contato e Localização</h2>
+          <p>Dúvidas antes de agendar? Fale com nossa equipe pelos canais abaixo.</p>
+          <ul class="contact-list">
+            <li><strong>Endereço:</strong> Rua das Acácias, 240 — Centro</li>
+            <li><strong>Telefone / WhatsApp:</strong> (31) 3333-0000</li>
+            <li><strong>E-mail:</strong> contato@patasespuma.com.br</li>
+            <li><strong>Funcionamento:</strong> Terça a sábado, das 8h30 às 18h</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Política de Agendamento</h3>
+          <p>
+            O envio do formulário registra uma <strong>solicitação</strong>. A vaga só é confirmada após contato da nossa equipe confirmando data, horário e valor final conforme o estado da pelagem.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Patas &amp; Espuma — Banho e Tosa. Solicitações sujeitas à confirmação da equipe.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const forms = document.querySelectorAll(".booking-form");
+      const statusBox = document.getElementById("status-mensagem");
+      const listaSolicitacoes = document.getElementById("lista-solicitacoes");
+      const STORAGE_KEY = "patas_espuma_solicitacoes";
+
+      const hoje = new Date().toISOString().split("T")[0];
+      document.querySelectorAll('input[type="date"]').forEach((input) => {
+        input.min = hoje;
+      });
+
+      function carregarSolicitacoes() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function salvarSolicitacoes(itens) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(itens));
+      }
+
+      function renderizarLista() {
+        const itens = carregarSolicitacoes();
+        listaSolicitacoes.innerHTML = "";
+
+        if (itens.length === 0) {
+          listaSolicitacoes.innerHTML = '<li class="fila-item">Nenhuma solicitação enviada ainda.</li>';
+          return;
+        }
+
+        itens.slice().reverse().forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "fila-item";
+
+          const detalhes = [
+            item.porte_cao && `Porte: ${item.porte_cao}`,
+            item.tosador_preferencial && `Tosador: ${item.tosador_preferencial}`,
+            item.raca_cao && `Raça: ${item.raca_cao}`,
+            item.data_preferencial && `Data: ${item.data_preferencial}`,
+            item.tipo_logistica && `${item.tipo_logistica} às ${item.horario_logistica || ""}`
+          ].filter(Boolean).join(" • ");
+
+          li.innerHTML = `
+            <strong>${item.nome_tutor}</strong> (${item.telefone}) — <strong>${item.tipo_servico}</strong>
+            <span class="status-pendente">Aguardando confirmação</span><br />
+            <span>Modalidade: ${item.modalidade_form}${detalhes ? " | " + detalhes : ""}</span>
+          `;
+          listaSolicitacoes.appendChild(li);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+
+          tabButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          forms.forEach((f) => f.classList.remove("active"));
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById(targetId)?.classList.add("active");
+
+          statusBox.hidden = true;
+        });
+      });
+
+      forms.forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+
+          const novaSolicitacao = {
+            id: Date.now(),
+            status: "aguardando_confirmacao",
+            modalidade_form: form.dataset.modalidade,
+            ...data
+          };
+
+          const atual = carregarSolicitacoes();
+          atual.push(novaSolicitacao);
+          salvarSolicitacoes(atual);
+
+          statusBox.hidden = false;
+          statusBox.className = "status-box success";
+          statusBox.textContent =
+            "Solicitação registrada como pendente! Nossa equipe entrará em contato para confirmar o agendamento.";
+
+          form.reset();
+          renderizarLista();
+        });
+      });
+
+      renderizarLista();
+    });
+  </script>
+</body>
+</html>
